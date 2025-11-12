@@ -677,6 +677,78 @@ export interface PluginUsersPermissionsUser extends Schema.CollectionType {
   };
 }
 
+export interface ApiAttaqueAttaque extends Schema.CollectionType {
+  collectionName: 'attaques';
+  info: {
+    singularName: 'attaque';
+    pluralName: 'attaques';
+    displayName: 'Attaque';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    nombre: Attribute.String;
+    dano: Attribute.Decimal;
+    pokemon: Attribute.Relation<
+      'api::attaque.attaque',
+      'manyToOne',
+      'api::pokemon.pokemon'
+    >;
+    createdAt: Attribute.DateTime;
+    updatedAt: Attribute.DateTime;
+    publishedAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::attaque.attaque',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    updatedBy: Attribute.Relation<
+      'api::attaque.attaque',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
+export interface ApiPokemonPokemon extends Schema.CollectionType {
+  collectionName: 'pokemons';
+  info: {
+    singularName: 'pokemon';
+    pluralName: 'pokemons';
+    displayName: 'Pokemon';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    name: Attribute.String;
+    vida: Attribute.Integer;
+    attaques: Attribute.Relation<
+      'api::pokemon.pokemon',
+      'oneToMany',
+      'api::attaque.attaque'
+    >;
+    createdAt: Attribute.DateTime;
+    updatedAt: Attribute.DateTime;
+    publishedAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::pokemon.pokemon',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    updatedBy: Attribute.Relation<
+      'api::pokemon.pokemon',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
 declare module '@strapi/types' {
   export module Shared {
     export interface ContentTypes {
@@ -693,6 +765,8 @@ declare module '@strapi/types' {
       'plugin::users-permissions.permission': PluginUsersPermissionsPermission;
       'plugin::users-permissions.role': PluginUsersPermissionsRole;
       'plugin::users-permissions.user': PluginUsersPermissionsUser;
+      'api::attaque.attaque': ApiAttaqueAttaque;
+      'api::pokemon.pokemon': ApiPokemonPokemon;
     }
   }
 }

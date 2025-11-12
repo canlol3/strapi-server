@@ -1,0 +1,27 @@
+{
+  "kind": "collectionType",
+  "collectionName": "attaques",
+  "info": {
+    "singularName": "attaque",
+    "pluralName": "attaques",
+    "displayName": "Attaque"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nombre": {
+      "type": "string"
+    },
+    "dano": {
+      "type": "decimal"
+    },
+    "pokemon": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::pokemon.pokemon",
+      "inversedBy": "attaques"
+    }
+  }
+}

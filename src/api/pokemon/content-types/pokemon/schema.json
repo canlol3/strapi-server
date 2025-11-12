@@ -1,0 +1,27 @@
+{
+  "kind": "collectionType",
+  "collectionName": "pokemons",
+  "info": {
+    "singularName": "pokemon",
+    "pluralName": "pokemons",
+    "displayName": "Pokemon"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "vida": {
+      "type": "integer"
+    },
+    "attaques": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::attaque.attaque",
+      "mappedBy": "pokemon"
+    }
+  }
+}
